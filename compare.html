@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Text Comparison Tool</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+  }
+
+  .column {
+    float: left;
+    margin-right: 1em;
+  }
+
+  #compare-area {
+    clear: left;
+    margin-top: 20px;
+  }
+
+  #result {
+    margin-top: 20px;
+    padding-left: 20px;
+  }
+
+  #result li {
+    font-family: monospace;
+    white-space: pre;
+  }
+
+  .nochange {
+    background-color: #ccffcc;
+    font-weight: bold;
+  }
+
+  .change {
+    background-color: #e5b7b7;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>Text Comparison Tool</h1>
+
+<div class="column">
+  <h2>Expected output</h2>
+  <textarea id="expected" rows="10" cols="50"></textarea>
+</div>
+
+<div class="column">
+  <h2>Your Actual output</h2>
+  <textarea id="actual" rows="10" cols="50"></textarea>
+</div>
+
+<div id="compare-area">
+  <button id="compare-btn">Compare</button>
+  <button id="clear-btn">Clear</button>
+</div>
+
+<ol id="result"></ol>
+
+<script>
+  // Grab elements
+  const expectedText = document.getElementById("expected");
+  const actualText = document.getElementById("actual");
+  const compareBtn = document.getElementById("compare-btn");
+  const clearBtn = document.getElementById("clear-btn");
+  const result = document.getElementById("result");
+
+  function compareLines() {
+      // Clear previous results
+      result.innerHTML = "";
+      result.className = "";
+
+      const expected = expectedText.value.trim().split("\n");
+      const actual = actualText.value.trim().split("\n");
+
+      // Validate both text areas
+      if(expectedText.value.trim() === "" || actualText.value.trim() === "") {
+          alert("Please enter text in both areas.");
+          return;
+      }
+
+      // Check if line counts differ
+      if(expected.length !== actual.length) {
+          result.className = "change";
+          const li = document.createElement("li");
+          li.textContent = `Number of lines differs: Expected (${expected.length}), Actual (${actual.length})`;
+          result.appendChild(li);
+      }
+
+      let differencesFound = false;
+
+      // Compare line by line
+      const maxLines = Math.max(expected.length, actual.length);
+      for(let i=0; i<maxLines; i++) {
+          const expectedLine = expected[i] || "";
+          const actualLine = actual[i] || "";
+          if(expectedLine !== actualLine) {
+              differencesFound = true;
+              const li = document.createElement("li");
+              li.textContent = `Line ${i+1}: Expected => "${expectedLine}", Actual => "${actualLine}"`;
+              result.appendChild(li);
+          }
+      }
+
+      // If differences found but line counts same
+      if(differencesFound && expected.length === actual.length) {
+          result.className = "change";
+          const first = result.firstChild;
+          if(first) first.textContent = "Texts are different: " + first.textContent;
+      }
+
+      // If no differences
+      if(!differencesFound && expected.length === actual.length) {
+          const li = document.createElement("li");
+          li.textContent = "No differences found";
+          result.appendChild(li);
+          result.className = "nochange";
+      }
+  }
+
+  // Clear function
+  function clearFields() {
+      expectedText.value = "";
+      actualText.value = "";
+      result.innerHTML = "";
+      result.className = "";
+  }
+
+  // Event listeners
+  compareBtn.addEventListener("click", compareLines);
+  clearBtn.addEventListener("click", clearFields);
+</script>
+
+</body>
+</html>

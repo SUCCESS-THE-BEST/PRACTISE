@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mr. Surname Blender</title>
+<style>
+  #output {
+    position: relative;
+    width: 400px;
+    height: 200px;
+    border: 1px solid #000;
+    margin-top: 20px;
+  }
+  .letter {
+    position: absolute;
+  }
+</style>
+</head>
+<body>
+
+<h1>Mr. Surname Blender</h1>  
+
+<div>  
+    <span>Surname:</span>  
+    <input id="surname" type="text" size="20" />
+</div>
+
+<div>
+    <span>Font:</span>
+    <select id="font">
+        <option>Arial</option>
+        <option>Comic Sans MS</option>
+        <option>Times New Roman</option>
+    </select>
+</div>
+
+<div>
+    <span>Position:</span>
+    <input id="sequential" name="pos" type="radio" value="seq" checked /> Sequential
+    <input id="random" name="pos" type="radio" value="rand" /> Random
+    <input id="reverse" name="pos" type="radio" value="rev" /> Reverse
+</div>
+
+<div>
+    <span>Color:</span>
+    <select id="color">
+        <option value="black">Black</option>
+        <option value="red">Red</option>
+        <option value="blue">Blue</option>
+        <option value="green">Green</option>
+    </select>
+
+    <span>Font size:</span>
+    <input type="number" id="font-size" value="16" placeholder="16" />
+</div>
+
+<button id="blend-btn">Blend Now</button>
+
+<div id="output"></div>
+
+<script>
+const surnameInput = document.getElementById("surname");
+const fontSelect = document.getElementById("font");
+const output = document.getElementById("output");
+const blendBtn = document.getElementById("blend-btn");
+const colorSelect = document.getElementById("color");
+const fontSizeInput = document.getElementById("font-size");
+
+function getPosition() {
+    if(document.getElementById("sequential").checked) return "seq";
+    if(document.getElementById("reverse").checked) return "rev";
+    if(document.getElementById("random").checked) return "rand";
+    return "seq";
+}
+
+function blendSurname() {
+    // Clear previous letters
+    output.innerHTML = "";
+
+    const surname = surnameInput.value.trim();
+    if(!surname) return;
+
+    const font = fontSelect.value;
+    const color = colorSelect.value;
+    const size = fontSizeInput.value || 16;
+    const pos = getPosition();
+    const spacing = 15;
+
+    const len = surname.length;
+    for(let i=0; i<len; i++){
+        const span = document.createElement("span");
+        span.textContent = surname[i];
+        span.classList.add("letter");
+        span.style.fontFamily = font;
+        span.style.fontSize = size + "px";
+        span.style.color = color;
+
+        if(pos === "seq"){
+            span.style.left = `${spacing*(i+1)}px`;
+            span.style.top = `${spacing*(i+1)}px`;
+        } else if(pos === "rev"){
+            span.style.left = `${spacing*(len-i)}px`;
+            span.style.top = `${spacing*(len-i)}px`;
+        } else if(pos === "rand"){
+            span.style.left = `${Math.floor(Math.random()*300)}px`;
+            span.style.top = `${Math.floor(Math.random()*100)}px`;
+        }
+
+        output.appendChild(span);
+    }
+}
+
+blendBtn.addEventListener("click", blendSurname);
+</script>
+
+</body>
+</html>

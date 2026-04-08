@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pace a Runner</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+  }
+
+  fieldset legend {
+    background-color: pink;
+    padding: 5px 10px;
+    font-weight: bold;
+  }
+
+  table {
+    border-collapse: collapse;
+    width: 50%;
+    margin-top: 20px;
+    display: none; /* hidden initially */
+  }
+
+  table, th, td {
+    border: 1px solid #000;
+  }
+
+  th, td {
+    padding: 5px 10px;
+    text-align: center;
+  }
+</style>
+<script src="https://ajax.googleapis.com/ajax/libs/prototype/1.7.3.0/prototype.js"></script>
+</head>
+<body>
+
+<h1>Pace a Runner</h1>
+
+<fieldset>
+  <legend>Calorie price chart</legend>
+  <label>Runner's Name: </label>
+  <input type="text" id="runner-name" value="Caster Semenya" /><br><br>
+
+  <label>Runner's Age: </label>
+  <input type="number" id="runner-age" value="30" /><br><br>
+
+  <label>Distance (km): </label>
+  <input type="number" step="0.1" id="distance" value="5" /><br><br>
+
+  <label>Target Pace (min/km): </label>
+  <input type="text" id="target-pace" value="4:00" /><br><br>
+
+  <button id="calc-btn">Calculate Pace</button>
+</fieldset>
+
+<table id="pace-table">
+  <thead>
+    <tr>
+      <th>Kilometre</th>
+      <th>Target Time</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- rows will be injected here -->
+  </tbody>
+</table>
+
+<script>
+// Provided function to multiply times in 'mm:ss' format
+function Calculate_time(mytime, factor) {
+    let parts = mytime.split(':').map(Number);
+    let minutes = parts[0];
+    let seconds = parts[1] || 0;
+
+    let totalSeconds = (minutes*60 + seconds) * factor;
+    let hrs = Math.floor(totalSeconds / 3600);
+    let mins = Math.floor((totalSeconds % 3600) / 60);
+    let secs = Math.floor(totalSeconds % 60);
+
+    if (hrs > 0) {
+        return `${hrs}:${mins.toString().padStart(2,'0')}:${secs.toString().padStart(2,'0')}`;
+    } else {
+        return `${mins}:${secs.toString().padStart(2,'0')}`;
+    }
+}
+
+document.observe('dom:loaded', function() {
+    $('calc-btn').observe('click', function() {
+        let distance = parseFloat($('distance').value);
+        let pace = $('target-pace').value.trim();
+        let table = $('pace-table');
+        let tbody = table.down('tbody');
+
+        // clear previous rows
+        tbody.update('');
+
+        if(distance <= 0 || !pace.match(/^\d+:\d{2}$/)) {
+            alert('Please enter valid distance and pace (mm:ss)');
+            return;
+        }
+
+        // populate table
+        for(let i=1; i <= Math.floor(distance); i++) {
+            let row = `<tr>
+                <td>${i}</td>
+                <td>${Calculate_time(pace, i)}</td>
+            </tr>`;
+            tbody.insert(row);
+        }
+
+        // final row for exact distance
+        if(distance % 1 !== 0){
+            let row = `<tr>
+                <td>${distance}</td>
+                <td>${Calculate_time(pace, distance)}</td>
+            </tr>`;
+            tbody.insert(row);
+        }
+
+        table.show(); // make table visible
+    });
+});
+</script>
+
+</body>
+</html>

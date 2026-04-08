@@ -1,0 +1,32 @@
+Example:
+var randomCars = {
+        Make: "VW",
+        Model: "Polo",
+        type : "Hatch-Back",
+        Year: "2015"",
+	images: [
+		"Cars/VW/polo1.jpg",
+		"Cars/VW/polo2.jpg",
+		"Cars/V/polo3.jpg" 
+
+        ]
+    };
+
+Toyata
+
+1. Model: GA-YN86-PRQDE, Type: Sedan, Year: 1936
+2. Corolla, Sedan, 1966
+
+Ford 
+1. cabriolet, Hatch-back, 1929
+2. Ford-Mustang-Boss, sedan, 1969
+
+Download & Name Yourself:
+
+BMW (Only 3 cars: 1930 (sedan), 1940 (sedan), 1950 (hatch-back))
+
+Audi (Only 1 car: 1960 (sedan))
+
+VW (Only 2 cars: 1930 (hatch-back), 1950 (sedan))
+
+Benz (Only 1: 1940(sedan))

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vintage Cars Game</title>
+<style>
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h1>Vintage Cars</h1>
+<p>Guess which car belongs to which make?</p>
+
+<div id="car-info">
+    <h2><span id="car-name"></span></h2>
+    <img id="car-img" class="hidden" width="300" alt="car">
+</div>
+
+<div>
+    Make: 
+    <select id="make-list"></select>
+    <button id="guess-btn" disabled>Guess!</button>
+</div>
+
+<div>
+    <p>Correct guesses: <span id="correct">0</span></p>
+    <p>Total guesses: <span id="total">0</span></p>
+</div>
+
+<script>
+// Elements
+const carImg = document.getElementById("car-img");
+const carName = document.getElementById("car-name");
+const makeList = document.getElementById("make-list");
+const guessBtn = document.getElementById("guess-btn");
+const correctEl = document.getElementById("correct");
+const totalEl = document.getElementById("total");
+
+// Your actual images and their makes
+const cars = [
+    { name: "Cabriolet", make: "Ford", image: "ford1.jpg" },
+    { name: "Mustang 1966", make: "Ford", image: "ford-mustang-1966.png" },
+    { name: "Corolla", make: "Toyota", image: "corolla.jpg" },
+    { name: "Toyota Car", make: "Toyota", image: "toyota.png" },
+    { name: "BMW 320i", make: "BMW", image: "bmw1.jpg" }
+];
+
+// Populate dropdown with unique makes
+const makes = [...new Set(cars.map(car => car.make))];
+makes.forEach(make => {
+    const option = document.createElement("option");
+    option.value = make;
+    option.textContent = make;
+    makeList.appendChild(option);
+});
+
+// Game state
+let currentCar = null;
+let correct = 0;
+let total = 0;
+
+// Pick a random car
+function pickRandomCar() {
+    const index = Math.floor(Math.random() * cars.length);
+    currentCar = cars[index];
+    carName.textContent = currentCar.name;
+    carImg.src = currentCar.image;
+    carImg.classList.remove("hidden");
+    guessBtn.disabled = false;
+}
+
+// Handle guess
+guessBtn.addEventListener("click", () => {
+    guessBtn.disabled = true;
+
+    const selectedMake = makeList.value;
+
+    if(selectedMake === currentCar.make){
+        correct++;
+        correctEl.textContent = correct;
+    }
+
+    total++;
+    totalEl.textContent = total;
+
+    pickRandomCar();
+});
+
+// Initialize first car on page load
+window.addEventListener("load", pickRandomCar);
+</script>
+
+</body>
+</html>
